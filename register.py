@@ -175,7 +175,7 @@ def apply_register():
 	comfy.ops.CastBiasWeightContext = PatchedCastBiasWeightContext
 	logging.info("[ComfyUI-IceQuantE] Patched mixed_precision_ops, CastBiasWeightContext")
 
-def add_load_from_state_dict_func(quant_format: str, callback: LoadFromStateDictCallbackType):
+def add_loader_func(quant_format: str, callback: LoadFromStateDictCallbackType):
 	global _load_funcs
 	_load_funcs[quant_format] = callback
 

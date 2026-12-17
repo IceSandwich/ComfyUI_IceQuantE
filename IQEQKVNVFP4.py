@@ -106,7 +106,7 @@ def _handle_IQEQKVNVFP4_linear(qt, args, kwargs):
     orig_shape = input_tensor.shape
     X = input_tensor.reshape(-1, orig_shape[-1])
     qinput = QuantizedTensor.from_float(X, IQENVFP4.__name__, is_activation=True, scale=IQEQKVNVFP4.get_act_scale(params), hi_first=params.hi_first)
-    qinput_param: IQEQKVNVFP4.Params = qinput.params
+    qinput_param: IQENVFP4.Params = qinput.params
     weight_param: IQEQKVNVFP4.Params = weight.params
 
     chunk = weight._qdata.shape[0] // 3

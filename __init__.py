@@ -13,7 +13,12 @@ NODE_DISPLAY_NAME_MAPPINGS = {
 
 }
 
+is_applied = False
 def register_to_comfy_kitchen():
+    global is_applied
+    if is_applied: return
+    is_applied = True
+    
     apply_register()
     register_IQENVFP4_to_comfy_kitchen()
     register_IQEQKVNVFP4_to_comfy_kitchen()
